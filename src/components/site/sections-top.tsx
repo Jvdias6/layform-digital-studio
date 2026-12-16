@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { site, whatsappHref } from "@/lib/site";
-import { ButtonLink, Eyebrow, Reveal } from "./primitives";
+import { ButtonLink, DiagonalLights, Eyebrow, Reveal, Slogan } from "./primitives";
 import { HeroArt } from "./HeroArt";
 
 const container = "mx-auto max-w-7xl px-6 lg:px-10";
@@ -12,6 +12,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-blueprint mask-[radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
         aria-hidden="true"
       />
+      <DiagonalLights className="-z-10" />
       <div
         className={`${container} grid min-h-svh items-center gap-10 pt-32 pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-6 lg:pt-28`}
       >
@@ -48,10 +49,10 @@ export function Hero() {
             </ButtonLink>
           </div>
           <p
-            className="mt-14 animate-rise border-l border-primary pl-4 font-display text-sm tracking-wide text-muted-foreground italic"
+            className="mt-14 animate-rise border-l border-primary pl-4 font-display text-lg font-medium text-foreground"
             style={{ animationDelay: "360ms" }}
           >
-            “{site.slogan}”
+            <Slogan text={site.slogan} />
           </p>
         </div>
 

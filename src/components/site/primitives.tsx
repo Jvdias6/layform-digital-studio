@@ -1,21 +1,94 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+
+const markPaths = [
+  "M30.6 0V16L11.6 35V62H0V32Z",
+  "M39.8 18H71.8L60.8 30H42.6L18.2 54.4V39.8Z",
+  "M43.8 37.2H66.2L55.2 49H46.3L33.3 62H18.8Z",
+];
+
+/** The LAYFORM symbol. `outline` draws it as a thin stroke instead of the blue fill. */
+export function LogoMark({ className, outline = false }: { className?: string; outline?: boolean }) {
+  const id = useId();
+  return (
+    <svg viewBox="-1 -1 74 64" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stopColor="var(--brand)" />
+          <stop offset="1" stopColor="var(--primary)" />
+        </linearGradient>
+      </defs>
+      {markPaths.map((d) => (
+        <path
+          key={d}
+          d={d}
+          strokeLinejoin="round"
+          {...(outline
+            ? { fill: "none", stroke: "currentColor", strokeWidth: 0.4 }
+            : { fill: `url(#${id})`, stroke: `url(#${id})`, strokeWidth: 1.2 })}
+        />
+      ))}
+    </svg>
+  );
+}
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 40 40" className="size-7 shrink-0" aria-hidden="true">
-        <path
-          d="M20 20 36 28 20 36 4 28Z"
-          fill="none"
-          className="stroke-foreground/45"
-          strokeWidth="1.75"
-          strokeLinejoin="round"
-        />
-        <path d="M20 5 36 13 20 21 4 13Z" className="fill-primary" />
-      </svg>
-      <span className="font-display text-[1.05rem] font-bold tracking-[0.22em]">LAYFORM</span>
+    <span className={cn("inline-flex items-center gap-3", className)}>
+      <LogoMark className="h-9 w-auto shrink-0" />
+      <span className="flex flex-col leading-none">
+        <span className="font-display text-[1.15rem] font-semibold tracking-[0.14em]">LAYFORM</span>
+        <span className="mt-1.5 text-[0.5rem] font-medium tracking-[0.42em] text-muted-foreground">
+          DIGITAL AGENCY
+        </span>
+      </span>
     </span>
+  );
+}
+
+/** "Where ideas take shape." with the last word in the brand blue, as in the brand board. */
+export function Slogan({ text }: { text: string }) {
+  const cut = text.lastIndexOf(" ");
+  return (
+    <>
+      {text.slice(0, cut)} <span className="font-bold text-brand">{text.slice(cut + 1)}</span>
+    </>
+  );
+}
+
+/** Angled light lines from the brand board, for dark sections. */
+export function DiagonalLights({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg
+      viewBox="0 0 1440 800"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      className={cn("pointer-events-none absolute inset-0 size-full", className)}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
+          <stop offset="0.5" stopColor="var(--brand)" stopOpacity="0.9" />
+          <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}w`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--primary)" stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      <path d="M1440 420 1160 800H1440Z" fill={`url(#${id}w)`} />
+      <g stroke={`url(#${id})`} strokeWidth="1.25">
+        <path d="M-40 330 230 -20" />
+        <path d="M1090 800 1500 245" />
+        <path d="M1130 250 1330 -20" />
+      </g>
+      <g stroke={`url(#${id})`} strokeWidth="0.75" opacity="0.6">
+        <path d="M-40 520 380 -20" />
+        <path d="M1240 800 1500 450" />
+      </g>
+    </svg>
   );
 }
 

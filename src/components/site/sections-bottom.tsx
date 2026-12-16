@@ -1,7 +1,16 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { navLinks, site, whatsappHref } from "@/lib/site";
-import { ButtonLink, Eyebrow, InstagramIcon, Logo, Reveal, WhatsAppIcon } from "./primitives";
+import {
+  ButtonLink,
+  DiagonalLights,
+  Eyebrow,
+  InstagramIcon,
+  Logo,
+  Reveal,
+  Slogan,
+  WhatsAppIcon,
+} from "./primitives";
 
 const container = "mx-auto max-w-7xl px-6 lg:px-10";
 
@@ -201,6 +210,7 @@ export function FinalCta() {
         className="absolute top-full left-1/2 -z-10 size-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-3xl"
         aria-hidden="true"
       />
+      <DiagonalLights className="-z-10" />
       <Reveal className={`${container} py-28 text-center lg:py-44`}>
         <h2
           id="cta-titulo"
@@ -230,8 +240,8 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Logo />
-            <p className="mt-6 font-display text-2xl leading-snug font-semibold sm:text-3xl">
-              {site.slogan}
+            <p className="mt-7 font-display text-2xl leading-snug font-medium sm:text-3xl">
+              <Slogan text={site.slogan} />
             </p>
             <a
               href={whatsappHref}
