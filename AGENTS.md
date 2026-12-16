@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project rules
+- Dark-first tokens live in `:root` of src/styles.css; a light section adds the `surface-light` utility, which re-points the same tokens. Why: one set of semantic classes works on both surfaces.
+- Contact details and nav links come only from src/lib/site.ts. Why: one place to swap the official contacts.
+- Scroll reveal = `<Reveal>` (data-reveal) + the observer in src/routes/index.tsx + the `js` class set by the inline script in __root. Why: content stays visible without JS.
+- Page sections live in src/components/site/. Why: index.tsx stays a thin composition.
