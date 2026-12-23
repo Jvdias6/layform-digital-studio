@@ -29,24 +29,40 @@ function BrowserFrame({ children }: { children: ReactNode }) {
 
 const projects = [
   {
-    type: "Landing page comercial",
-    note: "Estudo de página de conversão para oferta de serviço.",
+    type: "Aurora Odontologia",
+    note: "Landing page comercial conceitual para clínica odontológica.",
     art: (
       <BrowserFrame>
-        <div className="p-5">
-          <div className="h-1.5 w-10 rounded-full bg-primary" />
-          <div className="mt-5 h-3.5 w-4/5 rounded-sm bg-foreground/80" />
-          <div className="mt-2 h-3.5 w-3/5 rounded-sm bg-foreground/80" />
-          <div className="mt-4 h-1.5 w-2/3 rounded-full bg-foreground/20" />
-          <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-foreground/20" />
-          <div className="mt-5 flex gap-2">
-            <div className="h-6 w-20 rounded-full bg-primary" />
-            <div className="h-6 w-16 rounded-full border border-foreground/25" />
+        <div aria-hidden="true">
+          <div className="flex items-center justify-between border-b border-border px-5 py-3">
+            <div>
+              <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em]">AURORA</p>
+              <p className="mt-1 text-[0.35rem] tracking-[0.24em] text-muted-foreground">
+                ODONTOLOGIA
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <div className="h-1.5 w-6 rounded-full bg-foreground/25" />
+              <div className="h-1.5 w-6 rounded-full bg-foreground/25" />
+              <div className="h-1.5 w-8 rounded-full bg-primary" />
+            </div>
           </div>
-          <div className="mt-6 grid grid-cols-3 gap-2">
-            <div className="h-14 rounded-md bg-foreground/8" />
-            <div className="h-14 rounded-md bg-foreground/8" />
-            <div className="h-14 rounded-md bg-primary/25" />
+          <div className="relative overflow-hidden p-5">
+            <div className="absolute top-2 right-5 size-24 rounded-full border border-primary/30" />
+            <div className="absolute top-6 right-9 size-16 rounded-full bg-primary/15" />
+            <div className="relative w-3/5">
+              <div className="h-1.5 w-10 rounded-full bg-primary" />
+              <p className="mt-4 font-display text-lg leading-tight font-semibold">
+                Seu sorriso,
+                <br />
+                nossa inspiração.
+              </p>
+              <div className="mt-3 h-1.5 w-full rounded-full bg-foreground/20" />
+              <div className="mt-1.5 h-1.5 w-4/5 rounded-full bg-foreground/20" />
+              <div className="mt-4 flex h-6 w-24 items-center justify-center rounded-full bg-primary text-[0.4rem] font-semibold text-primary-foreground">
+                Agendar avaliação
+              </div>
+            </div>
           </div>
         </div>
       </BrowserFrame>
